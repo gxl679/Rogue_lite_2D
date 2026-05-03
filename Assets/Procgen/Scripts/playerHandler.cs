@@ -1,13 +1,14 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Cinemachine;
 
 public class playerHandler : MonoBehaviour
 {
     [SerializeField] private Walker walker;
     [SerializeField] private Tilemap groundTilemap;
     [SerializeField] private GameObject playerprefab;
+    [SerializeField] private CinemachineVirtualCamera virtualCamera;
     private GameObject playerInstance;
     void Start()
     {
@@ -77,6 +78,10 @@ public class playerHandler : MonoBehaviour
             Vector3 worldPos=groundTilemap.CellToWorld(new Vector3Int(leftmostPos.Value.x,leftmostPos.Value.y,0));
             worldPos+=new Vector3(0.5f,0.5f,0);
             playerInstance=Instantiate(playerprefab,worldPos,Quaternion.identity);
+            if(virtualCamera!=null)
+            {
+                virtualCamera.Follow=playerInstance.transform;
+            } 
         }
     }
 }

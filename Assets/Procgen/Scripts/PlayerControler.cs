@@ -9,6 +9,7 @@ public class PlayerControler : MonoBehaviour
     //输入变量
     private Vector2 moveInput;
     private InputAction moveAction;
+    private Animator anim;
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -17,6 +18,7 @@ public class PlayerControler : MonoBehaviour
         moveAction = playerInput.actions["Move"];
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        anim=GetComponent<Animator>();
     }
     void Start()
     {
@@ -26,7 +28,7 @@ public class PlayerControler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        setAnim(); 
     }
     void FixedUpdate()
     {
@@ -37,5 +39,13 @@ public class PlayerControler : MonoBehaviour
         moveInput = moveAction.ReadValue<Vector2>();
         Vector2 velocity = moveInput * speed;
         rb.linearVelocity = velocity;
+    }
+    void setAnim(){
+        if(rb.linearVelocity!=Vector2.zero){
+            anim.SetBool("isMoving",true);
+        }
+        if(rb.linearVelocity==Vector2.zero){
+            anim.SetBool("isMoving",false);
+        }
     }
 }
