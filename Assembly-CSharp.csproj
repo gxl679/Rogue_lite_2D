@@ -52,6 +52,8 @@
     <Compile Include="Assets\Procgen\Scripts\FlipController.cs" />
     <Compile Include="Assets\Procgen\Scripts\Walker.cs" />
     <Compile Include="Assets\Procgen\Scripts\PlayerControler.cs" />
+    <Compile Include="Assets\Procgen\Scripts\PlayerHealth.cs" />
+    <Compile Include="Assets\Procgen\Scripts\HeartSystem.cs" />
     <Compile Include="Assets\Procgen\Scripts\playerHandler.cs" />
   </ItemGroup>
   <ItemGroup>

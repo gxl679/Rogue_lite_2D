@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 public class PlayerControler : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
+    [SerializeField] private bool isDead=false;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private PlayerInput playerInput;
