@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class FlipController : MonoBehaviour
 {
@@ -16,7 +17,15 @@ public class FlipController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        FlipBaseOnInput();
+        if(useMouseForFliping)
+        {
+            FlipBaseOnMouse();
+        }
+        else
+        {
+            FlipBaseOnInput();
+        }
+        
     }
     private void FlipBaseOnInput()
     {
@@ -30,6 +39,16 @@ public class FlipController : MonoBehaviour
             }
         }
     }
+    private void FlipBaseOnMouse()
+    {
+        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        bool shouldFaceRight = mouseWorldPosition.x > transform.position.x;
+        if (shouldFaceRight != isFacingRight)
+        {
+            FlipSprite(shouldFaceRight);
+        }
+    }
+
     private void FlipSprite(bool faceRight)
     {
         isFacingRight = faceRight;
@@ -41,5 +60,9 @@ public class FlipController : MonoBehaviour
         {
             transform.rotation = Quaternion.Euler(0f, faceRight ? 0f : 180f, 0f);//通过旋转来翻转角色
         }
+    }
+    public void SetFlipingMode(bool useMouse)
+    {
+        useMouseForFliping = useMouse;
     }
 }

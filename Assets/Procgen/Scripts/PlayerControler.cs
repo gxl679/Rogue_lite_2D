@@ -1,9 +1,11 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 public class PlayerControler : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
-    [SerializeField] private bool isDead=false;
+    [SerializeField] private bool IsDead=false;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private PlayerInput playerInput;
@@ -30,10 +32,22 @@ public class PlayerControler : MonoBehaviour
     void Update()
     {
         setAnim(); 
+        if (PlayerHealth.Health <= 0)
+        {
+            IsDead = true;
+        }
     }
     void FixedUpdate()
     {
-        Move();
+        if (IsDead == false)
+        {
+            Move();
+        }
+        else
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+        
     }
     void Move()
     {
@@ -42,11 +56,34 @@ public class PlayerControler : MonoBehaviour
         rb.linearVelocity = velocity;
     }
     void setAnim(){
-        if(rb.linearVelocity!=Vector2.zero){
+        if (!IsDead)
+        {
+            if(rb.linearVelocity!=Vector2.zero)
+            {
             anim.SetBool("isMoving",true);
-        }
-        if(rb.linearVelocity==Vector2.zero){
+            }
+            if(rb.linearVelocity==Vector2.zero)
+            {
             anim.SetBool("isMoving",false);
+            }
+            
         }
+        if(IsDead)
+        {
+            anim.SetBool("isDead",true);
+        }
+    }
+    private void ResetHealth()
+    {
+        PlayerHealth.Health=12;
+        IsDead=false;
+        ResetLevel();
+    }
+    private void ResetLevel()
+    {
+        //在这里实现重置关卡的逻辑，例如重新加载场景或重置玩家位置等
+        //例如：
+        // SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
