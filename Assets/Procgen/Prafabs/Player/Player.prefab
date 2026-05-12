@@ -440,7 +440,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 1359255420572786847, guid: 3c956f6f8b0a38546b4b7c8bf2d7fde2, type: 3}
   bulletmuzzle: {fileID: 1435424962093622405}
   bulletspeed: 10
-  shootpattern: {fileID: 11400000, guid: c483a9a2e9a0ca24c98b019c004daf5b, type: 2}
+  shootpattern: {fileID: 11400000, guid: c53104cf00e218b4ca42359f34e07e07, type: 2}
   fireRate: 0.3
   gunSprite: {fileID: 6648616971225796449}
   flip: {fileID: -7174756678826181609}
@@ -485,6 +485,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6883034871313837535}
   - component: {fileID: 954676045156699752}
+  - component: {fileID: 5085574976945500257}
   m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
@@ -522,3 +523,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::weaponsRotation
   sprite: {fileID: 6648616971225796449}
+--- !u!114 &5085574976945500257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9105311727985154889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c906ef32c5d9314885850b10b50e00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::sortingSprite
+  sprite: {fileID: 6648616971225796449}
+  frontSortingOrder: 2
+  backSortingOrder: 0
+  rotationThreshold: 0
