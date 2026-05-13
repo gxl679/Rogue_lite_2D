@@ -16,8 +16,8 @@ public class Walker : MonoBehaviour
     [SerializeField][Range(0f,1f)]private float directionChangeChance=1f;
     [SerializeField]private Vector2Int startPosOffset=new Vector2Int(0,0);
     [SerializeField] private Vector2Int customGridSize=new Vector2Int(20,20);
-
     [SerializeField] private playerHandler playerHandel;
+    [SerializeField] private ObjectPlacer objectPlacer;
     //网格和walker管理变量
     private bool [,] visitedGrid;
     private Vector2Int gridSize;
@@ -90,6 +90,11 @@ public class Walker : MonoBehaviour
         }
 
         FillTilemaps();
+        //触发物体放置脚本在关卡生成后
+        if(objectPlacer!=null)
+        {
+            objectPlacer.OnLevelGenerated();
+        }
 
     }
     //根据已访问的瓦片数组来填充瓦片地图

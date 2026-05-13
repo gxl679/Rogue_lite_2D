@@ -1,4 +1,5 @@
 using System;
+using Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,7 @@ public class Gunshooting : MonoBehaviour
     [SerializeField]private float fireRate=0.3f;
     [SerializeField]private SpriteRenderer gunSprite;
     [SerializeField]private FlipController flip;
+    [SerializeField]private CinemachineImpulseSource impulseSource;
     private bool isVisible=false;
     private bool isShooting=false;
     private PlayerInput gunInput;
@@ -19,6 +21,7 @@ public class Gunshooting : MonoBehaviour
     private float shootTimer=0.0f;//追踪上次射击后的时间间隔
     void Awake()
     {
+        impulseSource=GetComponent<CinemachineImpulseSource>();
         gunInput = GetComponent<PlayerInput>();
         shootAction = gunInput.actions["Shoot"];
         gunAction = gunInput.actions["GunKey"];
@@ -53,6 +56,7 @@ public class Gunshooting : MonoBehaviour
         {
             if (shootAction.IsPressed() && shootTimer <= 0)
             {
+                Ammunition.AmmoCount--; 
                 isShooting=true;
                 shootTimer=fireRate;
                 shoot();
@@ -72,5 +76,13 @@ public class Gunshooting : MonoBehaviour
         {
             shootpattern.Fire(bulletPrefab,bulletmuzzle,bulletspeed);
         }
+        ScreenShake();
+    }
+    void ScreenShake()
+    {   
+        if(impulseSource!=null){
+            impulseSource.GenerateImpulse();
+        }
+        
     }
 }
